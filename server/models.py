@@ -98,7 +98,7 @@ class WorkoutExercise(db.Model):
     __tablename__ = "workout_exercises"
 
     __table_args__ = (
-        # --- Table constraints #4-6:these numbers must be positive ---
+        # --- Table constraints #4 to 6:these numbers must be positive ---
         CheckConstraint("reps IS NULL OR reps > 0", name="ck_we_reps_positive"),
         CheckConstraint("sets IS NULL OR sets > 0", name="ck_we_sets_positive"),
         CheckConstraint("duration_seconds IS NULL OR duration_seconds > 0", name="ck_we_duration_positive"),
@@ -114,7 +114,7 @@ class WorkoutExercise(db.Model):
     workout = db.relationship("Workout", back_populates="workout_exercises")
     exercise = db.relationship("Exercise", back_populates="workout_exercises")
 
-    # --- Model validations #5-7: mirror the table constraints at the Python level ---
+    # --- Model validations #5 to 7: mirror the table constraints at the Python level ---
     @validates("reps")
     def validate_reps(self, key, value):
         if value is not None and value <= 0:
