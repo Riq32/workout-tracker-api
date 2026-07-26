@@ -35,7 +35,7 @@ def not_found(e):
 
 
 # --------------------------------------------------------------------------
-# Workouts
+# The Workouts
 # --------------------------------------------------------------------------
 
 @app.get("/workouts")
@@ -86,7 +86,7 @@ def delete_workout(id):
 
 
 # --------------------------------------------------------------------------
-# Exercises
+# The Exercises
 # --------------------------------------------------------------------------
 
 @app.get("/exercises")
@@ -137,7 +137,7 @@ def delete_exercise(id):
 
 
 # --------------------------------------------------------------------------
-# Adding an Exercise to a Workout
+# Adding an Exercise to a Workout session
 # --------------------------------------------------------------------------
 
 @app.post("/workouts/<int:workout_id>/exercises/<int:exercise_id>/workout_exercises")
