@@ -3,8 +3,8 @@ from marshmallow import Schema, fields, validate, validates_schema, ValidationEr
 from models import ALLOWED_CATEGORIES
 
 
-# ---------- lightweight "summary" schemas (used inside nested output so we don't
-# ---------- recurse forever: Exercise -> Workout -> Exercise -> ...) ----------
+# "summary" schemas 
+#  Exercise -> Workout -> Exercise ->) 
 
 class ExerciseSummarySchema(Schema):
     id = fields.Int(dump_only=True)
