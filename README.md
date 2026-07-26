@@ -34,6 +34,7 @@ Initialize the database and run migrations:
 ```bash
 cd server
 export FLASK_APP=app.py     # Windows (cmd): set FLASK_APP=app.py
+export FLASK_RUN_PORT=5555
 flask db init
 flask db migrate -m "initial migration"
 flask db upgrade head
