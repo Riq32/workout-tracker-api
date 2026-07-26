@@ -14,9 +14,9 @@ class Exercise(db.Model):
     __tablename__ = "exercises"
 
     __table_args__ = (
-        # --- Table constraint #1: no two exercises can share a name ---
+        # --- Table constraint #1
         UniqueConstraint("name", name="uq_exercises_name"),
-        # --- Table constraint #2: category can't be an empty/blank string ---
+        # --- Table constraint #2
         CheckConstraint("length(trim(category)) > 0", name="ck_exercises_category_not_blank"),
     )
 
@@ -34,14 +34,14 @@ class Exercise(db.Model):
     # Exercise has many Workouts through WorkoutExercises
     workouts = association_proxy("workout_exercises", "workout")
 
-    # --- Model validation #1: name required, non-blank, trimmed ---
+    # --- Model validation #1
     @validates("name")
     def validate_name(self, key, value):
         if not value or not value.strip():
             raise ValueError("Exercise name cannot be blank.")
         return value.strip()
 
-    # --- Model validation #2: category must be one of the allowed values ---
+    # --- Model validation #2
     @validates("category")
     def validate_category(self, key, value):
         if value not in ALLOWED_CATEGORIES:
@@ -56,7 +56,7 @@ class Workout(db.Model):
     __tablename__ = "workouts"
 
     __table_args__ = (
-        # --- Table constraint #3: a workout can't have zero/negative duration ---
+        # --- Table constraint #3
         CheckConstraint("duration_minutes > 0", name="ck_workouts_duration_positive"),
     )
 
@@ -74,14 +74,14 @@ class Workout(db.Model):
     # Workout has many Exercises through WorkoutExercises
     exercises = association_proxy("workout_exercises", "exercise")
 
-    # --- Model validation #3: duration must be a positive integer ---
+    # --- Model validation #3: 
     @validates("duration_minutes")
     def validate_duration_minutes(self, key, value):
         if value is None or value <= 0:
             raise ValueError("duration_minutes must be a positive integer.")
         return value
 
-    # --- Model validation #4: date is required ---
+    # --- Model validation #4: 
     @validates("date")
     def validate_date(self, key, value):
         if value is None:
@@ -98,7 +98,7 @@ class WorkoutExercise(db.Model):
     __tablename__ = "workout_exercises"
 
     __table_args__ = (
-        # --- Table constraints #4-6: if provided, these numbers must be positive ---
+        # --- Table constraints #4-6:these numbers must be positive ---
         CheckConstraint("reps IS NULL OR reps > 0", name="ck_we_reps_positive"),
         CheckConstraint("sets IS NULL OR sets > 0", name="ck_we_sets_positive"),
         CheckConstraint("duration_seconds IS NULL OR duration_seconds > 0", name="ck_we_duration_positive"),
